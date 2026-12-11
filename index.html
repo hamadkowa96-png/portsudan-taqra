@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بورتسودان تقرأ 📚</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,Arial}
+body{margin:0;background:#FFF8E1;color:#111}
+header{background:#F5C400;color:#111;padding:25px 15px;text-align:center;border-bottom:5px solid #111}
+header img{width:140px;height:140px;border-radius:50%;border:4px solid #111;background:#fff;object-fit:cover}
+header h1{margin:10px 0 0;font-size:28px}
+header p{font-weight:bold}
+section{max-width:600px;margin:15px auto;background:#fff;padding:20px;border-radius:15px;box-shadow:0 2px 10px #0002;border-top:4px solid #F5C400}
+h2{color:#111;border-bottom:3px solid #F5C400;display:inline-block;padding-bottom:5px}
+label{display:block;margin:12px 0 5px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:2px solid #F5C400;border-radius:10px;font-size:16px}
+.rates{display:flex;gap:8px;flex-wrap:wrap}
+.rates label{border:2px solid #111;padding:10px 14px;border-radius:20px;cursor:pointer;background:#FFF8E1}
+.rates input{display:none}
+.rates input:checked + span{font-weight:bold;color:#fff;background:#111;padding:5px 10px;border-radius:15px}
+button{background:#111;color:#F5C400;border:0;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px}
+button.green{background:#25D366;color:#fff}
+.event{background:#FFF8E1;padding:15px;border-radius:12px;margin:10px 0;border:1px solid #F5C400}
+footer{text-align:center;padding:20px;color:#888}
+</style>
+</head>
+<body>
+<header>
+<img src="https://i.ibb.co/0xjhwVb/1796978696125.jpg">
+<h1>بورتسودان تقرأ</h1>
+<p>مبادرة ثقافية لتنمية الإنسان على أساس معرفي</p>
+<p>جلسات حوارية كل سبت | معارض كتاب</p>
+</header>
+<section>
+<h2>🎯 عن المبادرة</h2>
+<p>نحن مبادرة ثقافية مهتمة بنشر المعرفة وتعزيزها بين المجتمع في بورتسودان، عبر الجلسات الحوارية ومعارض الكتاب والأنشطة الثقافية.</p>
+</section>
+<section>
+<h2>📅 فعالياتنا</h2>
+<div class="event"><b>🗣️ جلسة حوارية</b><br>كل سبت - نقاش مفتوح حول كتاب أو فكرة</div>
+<div class="event"><b>📖 معرض كتاب</b><br>معارض دورية للكتب والقراءة</div>
+</section>
+<section>
+<h2>⭐ قيّم الفعالية</h2>
+<p>رأيك يهمنا عشان نطور الفعاليات الجاية</p>
+<label>اسمك</label>
+<input id="name" placeholder="اكتب اسمك">
+<label>نوع الفعالية</label>
+<select id="event">
+<option>جلسة حوارية - السبت</option>
+<option>معرض كتاب</option>
+<option>فعالية أخرى</option>
+</select>
+<label>تقييمك للفعالية</label>
+<div class="rates">
+<label><input type="radio" name="rate" value="ممتاز" checked><span>ممتاز</span></label>
+<label><input type="radio" name="rate" value="جيد"><span>جيد</span></label>
+<label><input type="radio" name="rate" value="وسط"><span>وسط</span></label>
+<label><input type="radio" name="rate" value="يحتاج تحسين"><span>يحتاج تحسين</span></label>
+</div>
+<label>تعليقك على الفعالية</label>
+<textarea id="comment" rows="3" placeholder="شنو عجبك؟ وشنو ممكن نطورو؟"></textarea>
+<label>توصيتك للفعاليات الجاية ✍️</label>
+<textarea id="recommend" rows="3" placeholder="اقترح كتاب، موضوع، أو ضيف للجلسة الجاية..."></textarea>
+<button class="green" onclick="sendBoth()">أرسل التقييم للمبادرة والإدارة 💬</button>
+<p style="text-align:center;font-size:13px;color:#666">حيفتح واتساب المبادرة أولاً، أرسل، ثم ارجع ودوس تاني للإدارة</p>
+</section>
+<footer>بورتسودان تقرأ © 2026</footer>
+<script>
+let sentStep = 0;
+function sendBoth(){
+let name=document.getElementById('name').value || 'بدون اسم';
+let event=document.getElementById('event').value;
+let rate=document.querySelector('input[name="rate"]:checked').value;
+let comment=document.getElementById('comment').value;
+let recommend=document.getElementById('recommend').value;
+let text = "*تقييم جديد - بورتسودان تقرأ*\n\n" +
+"الاسم: " + name + "\n" +
+"الفعالية: " + event + "\n" +
+"التقييم: " + rate + "\n" +
+"التعليق: " + comment + "\n" +
+"التوصية: " + recommend;
+let msg = encodeURIComponent(text);
+if(sentStep === 0){
+window.open("https://wa.me/249900825394?text=" + msg, "_blank");
+sentStep = 1;
+document.querySelector('button.green').innerText = "الآن أرسل للإدارة 💬 0121694380 - دوس تاني";
+} else {
+window.open("https://wa.me/249121694380?text=" + msg, "_blank");
+sentStep = 0;
+document.querySelector('button.green').innerText = "أرسل التقييم للمبادرة والإدارة 💬";
+}
+}
+</script>
+</body>
+</html>
